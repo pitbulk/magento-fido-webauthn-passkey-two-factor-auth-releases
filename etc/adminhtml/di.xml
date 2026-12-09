@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Passkey as a provider of Magento Two-Factor Authentication.
+ *
+ * @package     IAM_PasskeyTwoFactorAuth
+ * @copyright   Copyright (c) 2026 IAM Digital Services SL (https://iamdigitalservices.com)
+ * @license     Commercial
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="IAM\PasskeyTwoFactorAuth\ViewModel\Challenge\Configure" type="IAM\PasskeyTwoFactorAuth\ViewModel\Challenge">
+        <arguments>
+            <argument name="step" xsi:type="string">configure</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="IAM\PasskeyTwoFactorAuth\ViewModel\Challenge\Auth" type="IAM\PasskeyTwoFactorAuth\ViewModel\Challenge">
+        <arguments>
+            <argument name="step" xsi:type="string">auth</argument>
+        </arguments>
+    </virtualType>
+</config>

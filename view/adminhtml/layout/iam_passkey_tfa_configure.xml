@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Passkey as a provider of Magento Two-Factor Authentication.
+ *
+ * @package     IAM_PasskeyTwoFactorAuth
+ * @copyright   Copyright (c) 2026 IAM Digital Services SL (https://iamdigitalservices.com)
+ * @license     Commercial
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="admin_login"/>
+    <update handle="tfa_screen"/>
+    <head>
+        <css src="Magento_TwoFactorAuth::css/auth.css"/>
+    </head>
+    <body>
+        <referenceContainer name="login.content">
+            <block class="Magento\Backend\Block\Template" name="content" template="IAM_PasskeyTwoFactorAuth::challenge.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">IAM\PasskeyTwoFactorAuth\ViewModel\Challenge\Configure</argument>
+                </arguments>
+                <block class="Magento\TwoFactorAuth\Block\ChangeProvider" name="change-provider" template="Magento_TwoFactorAuth::tfa/change_provider.phtml">
+                    <arguments>
+                        <argument name="provider" xsi:type="string">iam_passkey</argument>
+                        <argument name="jsLayout" xsi:type="array">
+                            <item name="components" xsi:type="array">
+                                <item name="tfa-change-provider" xsi:type="array">
+                                    <item name="component" xsi:type="string">Magento_TwoFactorAuth/js/change_provider</item>
+                                </item>
+                            </item>
+                        </argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

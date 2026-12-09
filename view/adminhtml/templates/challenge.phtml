@@ -1,0 +1,49 @@
+<?php
+/**
+ * Passkey as a provider of Magento Two-Factor Authentication.
+ *
+ * @package     IAM_PasskeyTwoFactorAuth
+ * @copyright   Copyright (c) 2026 IAM Digital Services SL (https://iamdigitalservices.com)
+ * @license     Commercial
+ *
+ * @var \Magento\Backend\Block\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \IAM\PasskeyTwoFactorAuth\ViewModel\Challenge $viewModel
+ */
+$viewModel = $block->getData('view_model');
+?>
+<div class="iam-passkey-tfa" data-role="iam-passkey-tfa">
+    <h2 class="admin__legend">
+        <?= $escaper->escapeHtml($viewModel->isSetup() ? __('Set up your passkey') : __('Use your passkey')) ?>
+    </h2>
+    <p>
+        <?php if (!$viewModel->isSetup()): ?>
+            <?= $escaper->escapeHtml(__('Confirm your sign-in with one of your passkeys.')) ?>
+        <?php elseif ($viewModel->hasPasskey()): ?>
+            <?= $escaper->escapeHtml(
+                __('Use one of the passkeys of your account to make it your second factor.')
+            ) ?>
+        <?php else: ?>
+            <?= $escaper->escapeHtml(__(
+                'Create a passkey on this device (fingerprint, face or PIN), a security key or a phone.'
+                . ' It will be asked for after your password each time you sign in.'
+            )) ?>
+        <?php endif; ?>
+    </p>
+    <div class="message message-error error" data-role="iam-passkey-tfa-message" hidden></div>
+    <div class="actions">
+        <button type="button" class="action-primary action-login" data-role="iam-passkey-tfa-button" disabled>
+            <span><?= $escaper->escapeHtml(
+                $viewModel->isSetup() && !$viewModel->hasPasskey() ? __('Create a passkey') : __('Use my passkey')
+            ) ?></span>
+        </button>
+    </div>
+    <?= $block->getChildHtml() ?>
+</div>
+<script type="text/x-magento-init">
+{
+    "[data-role=iam-passkey-tfa]": {
+        "IAM_PasskeyTwoFactorAuth/js/challenge": <?= /* @noEscape */ $viewModel->getJsConfig() ?>
+    }
+}
+</script>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Passkey as a provider of Magento Two-Factor Authentication.
+ *
+ * @package     IAM_PasskeyTwoFactorAuth
+ * @copyright   Copyright (c) 2026 IAM Digital Services SL (https://iamdigitalservices.com)
+ * @license     Commercial
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="IAM\PasskeyTwoFactorAuth\Model\Provider\Passkey" type="Magento\TwoFactorAuth\Model\Provider">
+        <arguments>
+            <argument name="engine" xsi:type="object">IAM\PasskeyTwoFactorAuth\Model\Engine</argument>
+            <argument name="code" xsi:type="const">IAM\PasskeyTwoFactorAuth\Model\Engine::CODE</argument>
+            <argument name="name" xsi:type="string">Passkey</argument>
+            <argument name="icon" xsi:type="string">IAM_PasskeyTwoFactorAuth::images/passkey.svg</argument>
+            <argument name="configureAction" xsi:type="string">iam_passkey/tfa/configure</argument>
+            <argument name="authAction" xsi:type="string">iam_passkey/tfa/auth</argument>
+            <argument name="extraActions" xsi:type="array">
+                <item name="configureoptions" xsi:type="string">iam_passkey/tfa/configureoptions</item>
+                <item name="configurepost" xsi:type="string">iam_passkey/tfa/configurepost</item>
+                <item name="authoptions" xsi:type="string">iam_passkey/tfa/authoptions</item>
+                <item name="authpost" xsi:type="string">iam_passkey/tfa/authpost</item>
+                <item name="providerselection" xsi:type="string">tfa/tfa/providerselection</item>
+            </argument>
+            <argument name="canReset" xsi:type="boolean">true</argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\TwoFactorAuth\Api\ProviderPoolInterface">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <!-- The name must be the code of the provider. -->
+                <item name="iam_passkey" xsi:type="object">IAM\PasskeyTwoFactorAuth\Model\Provider\Passkey</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Emails the administrator when the passkey becomes, or stops being, their second factor -->
+    <type name="Magento\TwoFactorAuth\Api\UserConfigManagerInterface">
+        <plugin name="iam_passkey_tfa_notify_provider_change" type="IAM\PasskeyTwoFactorAuth\Plugin\NotifyProviderChange"/>
+    </type>
+</config>

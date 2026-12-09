@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Passkey as a provider of Magento Two-Factor Authentication.
+ *
+ * @package     IAM_PasskeyTwoFactorAuth
+ * @copyright   Copyright (c) 2026 IAM Digital Services SL (https://iamdigitalservices.com)
+ * @license     Commercial
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <!-- In the settings of the administrators of IAM_Passkey, next to its other emails -->
+        <section id="iam_passkey">
+            <group id="admin">
+                <field id="tfa_enabled_template" sortOrder="192" translate="label comment" type="select" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Passkey Second Factor Turned On Email Template</label>
+                    <comment>Sent when the passkey becomes the second factor of Magento Two-Factor Authentication of the administrator. Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends><field id="enabled">1</field><field id="notify">1</field></depends>
+                </field>
+                <field id="tfa_disabled_template" sortOrder="194" translate="label comment" type="select" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Passkey Second Factor Turned Off Email Template</label>
+                    <comment>Sent when the passkey stops being the second factor of the administrator: reset by an administrator or on the command line, or switched off because no passkey of the account can sign in any more (after a passkey was removed or revoked). Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends><field id="enabled">1</field><field id="notify">1</field></depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

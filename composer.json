@@ -1,0 +1,30 @@
+{
+    "name": "sixtomartin/magento-fido-webauthn-passkey-two-factor-auth",
+    "description": "Passkey as a provider of Magento Two-Factor Authentication: administrators confirm their password sign-in with one of their passkeys.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": [
+        "Commercial"
+    ],
+    "authors": [
+        {
+            "name": "Sixto Martin Garcia"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-two-factor-auth": "*",
+        "magento/module-user": "*",
+        "sixtomartin/magento-fido-webauthn-passkey": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "IAM\\PasskeyTwoFactorAuth\\": ""
+        }
+    }
+}

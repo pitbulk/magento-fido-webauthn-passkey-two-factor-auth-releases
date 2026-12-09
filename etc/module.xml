@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Passkey as a provider of Magento Two-Factor Authentication.
+ *
+ * @package     IAM_PasskeyTwoFactorAuth
+ * @copyright   Copyright (c) 2026 IAM Digital Services SL (https://iamdigitalservices.com)
+ * @license     Commercial
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="IAM_PasskeyTwoFactorAuth">
+        <sequence>
+            <module name="IAM_Passkey"/>
+            <module name="Magento_TwoFactorAuth"/>
+        </sequence>
+    </module>
+</config>

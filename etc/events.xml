@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Passkey as a provider of Magento Two-Factor Authentication.
+ *
+ * @package     IAM_PasskeyTwoFactorAuth
+ * @copyright   Copyright (c) 2026 IAM Digital Services SL (https://iamdigitalservices.com)
+ * @license     Commercial
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="iam_passkey_credential_removed">
+        <observer name="iam_passkey_tfa_reset_without_passkey" instance="IAM\PasskeyTwoFactorAuth\Observer\ResetProviderWithoutPasskey"/>
+    </event>
+    <!-- "Lost your passkey?" by email does not remove the only second factor of an administrator -->
+    <event name="iam_passkey_reset_before">
+        <observer name="iam_passkey_tfa_refuse_reset" instance="IAM\PasskeyTwoFactorAuth\Observer\RefuseResetOfSecondFactor"/>
+    </event>
+</config>

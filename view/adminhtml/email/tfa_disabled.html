@@ -1,0 +1,26 @@
+<!--
+/**
+ * Passkey as a provider of Magento Two-Factor Authentication.
+ *
+ * @package     IAM_PasskeyTwoFactorAuth
+ * @copyright   Copyright (c) 2026 IAM Digital Services SL (https://iamdigitalservices.com)
+ * @license     Commercial
+ */
+-->
+<!--@subject {{trans "The passkey is no longer the second factor of the administrator account %user_name" user_name=$user_name}} @-->
+<!--@vars {
+"var user_name":"User Name",
+"var reason":"Reason",
+"var store.frontend_name":"Store Name",
+"var store_email":"Store Email"
+} @-->
+
+{{trans "Hello,"}}
+
+{{trans "The passkey is no longer the second factor of the administrator account %user_name at %store_name." user_name=$user_name store_name=$store.frontend_name}}
+{{var reason}}
+{{trans "At the next sign-in, Magento asks to set up a second factor again."}}
+{{trans "If you did not expect this, change your password and contact us immediately at %store_email" store_email=$store_email |escape}}.
+
+{{trans "Thanks,"}}
+{{var store.frontend_name}}

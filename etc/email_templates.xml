@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Passkey as a provider of Magento Two-Factor Authentication.
+ *
+ * @package     IAM_PasskeyTwoFactorAuth
+ * @copyright   Copyright (c) 2026 IAM Digital Services SL (https://iamdigitalservices.com)
+ * @license     Commercial
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="iam_passkey_admin_tfa_enabled_template" label="Passkey Second Factor Turned On (Administrator)" file="tfa_enabled.html" type="text" module="IAM_PasskeyTwoFactorAuth" area="adminhtml"/>
+    <template id="iam_passkey_admin_tfa_disabled_template" label="Passkey Second Factor Turned Off (Administrator)" file="tfa_disabled.html" type="text" module="IAM_PasskeyTwoFactorAuth" area="adminhtml"/>
+</config>
