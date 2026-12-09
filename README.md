@@ -16,13 +16,13 @@ changes.
 ## Requirements
 
 - IAM_Passkey (`sixtomartin/magento-fido-webauthn-passkey`) with **Enable Passkey Sign-In** on for
-  administrators.
+  administrators. (Available at Magento Marketplace).
 - Magento_TwoFactorAuth enabled.
 
 ## Installation
 
 ```bash
-composer require sixtomartin/magento-fido-webauthn-passkey-two-factor-auth
+composer require iamdigitalservices/magento-fido-webauthn-passkey-two-factor-auth
 bin/magento module:enable IAM_PasskeyTwoFactorAuth
 bin/magento setup:upgrade
 bin/magento setup:di:compile

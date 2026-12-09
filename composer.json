@@ -1,5 +1,5 @@
 {
-    "name": "sixtomartin/magento-fido-webauthn-passkey-two-factor-auth",
+    "name": "iamdigitalservices/magento-fido-webauthn-passkey-two-factor-auth",
     "description": "Passkey as a provider of Magento Two-Factor Authentication: administrators confirm their password sign-in with one of their passkeys.",
     "type": "magento2-module",
     "version": "1.0.0",
